@@ -52,7 +52,7 @@ def E(bm,bk,wm,wk,s):
  for b,t,u in((bm,PM,0),(wm,PM,1),(bk,PK,0),(wk,PK,1)):
   while b:
    l=b&-b;q=l.bit_length()-1;b^=l;g+=t[q] if u==0 else -t[63-q]
- n=(bm|bk|wm|wk).bit_count();r=a+g+(a*(24-n))//32
+ n=(bm|bk|wm|wk).bit_count();r=a+g+((a*(24-n))>>5)
  return r if s==0 else -r
 def S(bm,bk,wm,wk,s,d,a,b,p):
  N[0]+=1
@@ -107,7 +107,7 @@ def R(bm,bk,wm,wk,s,m):
   except TimeoutError:break
  return w
 def V(x,s):
- z=[(ord(x[i])-97)+(int(x[i+1])-1)*8 for i in range(0,len(x),2)]
+ z=[(ord(x[i])-ord('a'))+(int(x[i+1])-1)*8 for i in range(0,len(x),2)]
  return z[0]|(z[-1]<<6)|(sum(1<<((a+b)//2) for a,b in zip(z,z[1:])if abs(b-a)>9)<<13)
 def W(x):
  f,s,_=x.split();B=[0]*5
